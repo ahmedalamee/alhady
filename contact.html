@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | تواصل معنا</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <style>
+    body{font-family:'Tajawal',system-ui,sans-serif}
+    .btn-loading .spinner-border{width:1rem;height:1rem;margin-inline-start:.5rem}
+  </style>
+</head>
+<body>
+
+<header class="py-5 bg-dark text-white">
+  <div class="container"><h1 class="fw-bold m-0">تواصل معنا</h1></div>
+</header>
+
+<main class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- نموذج التواصل -->
+      <div class="col-lg-6">
+        <form id="contactForm" class="row g-3" novalidate>
+          <!-- honeypot لمنع السبام -->
+          <input type="text" name="_hpt" class="d-none" autocomplete="off" tabindex="-1">
+
+          <!-- ثابتات الشركة (اختيارية للاستخدام داخل القوالب) -->
+          <input type="hidden" name="company_name"    value="الهادي للمقاولات والاستشارات الهندسية">
+          <input type="hidden" name="company_phone"   value="+967 782 325 181">
+          <input type="hidden" name="company_email"   value="ahmedengeneersmall@gmail.com">
+          <input type="hidden" name="company_whatsapp" value="967782325181">
+          <input type="hidden" name="company_website" value="#">
+          <!-- تاريخ الإرسال -->
+          <input type="hidden" name="date" id="sentAt">
+
+          <div class="col-md-6">
+            <label class="form-label">الاسم</label>
+            <input name="from_name" class="form-control" placeholder="اسمك" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">الهاتف</label>
+            <input name="phone" class="form-control" placeholder="07xxxxxxxx">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">البريد</label>
+            <input name="reply_to" type="email" class="form-control" placeholder="name@example.com" required>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">الموضوع</label>
+            <input name="subject" class="form-control" placeholder="مثال: طلب عرض سعر">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">رسالتك</label>
+            <textarea name="message" rows="5" class="form-control" placeholder="تفاصيل الطلب" required></textarea>
+          </div>
+
+          <div class="col-12 d-grid d-sm-inline-block">
+            <button id="sendBtn" class="btn btn-dark px-4" type="submit">إرسال</button>
+          </div>
+
+          <!-- إشعارات -->
+          <div id="alertBox" class="col-12 d-none">
+            <div class="alert mb-0" role="alert"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- خريطة وبيانات -->
+      <div class="col-lg-6">
+        <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm mb-3">
+          <iframe src="https://maps.google.com/maps?q=Taiz&t=&z=11&ie=UTF8&iwloc=&output=embed" title="الموقع"></iframe>
+        </div>
+
+        <div class="d-flex gap-3 flex-wrap">
+          <div class="badge text-bg-light p-2"><i class="bi bi-telephone-inbound"></i> +967 782 325 181</div>
+          <div class="badge text-bg-light p-2"><i class="bi bi-envelope"></i> ahmedengeneersmall@gmail.com</div>
+          <div class="badge text-bg-light p-2"><i class="bi bi-geo-alt"></i> تعز، اليمن</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // مفاتيح EmailJS
+  const EMAILJS_PUBLIC_KEY   = '9XPlcqMxqm5dgWjLr';     // ✅ مفتاحك العام
+  const EMAILJS_SERVICE_ID   = 'service_t6odbma';       // ✅ كما أعطيته
+  const TEMPLATE_ID_CLIENT   = 'template_v79n77d';      // ✅ رد تلقائي للعميل
+  const TEMPLATE_ID_INTERNAL = 'template_z7xya72';      // ✅ تنبيه داخلي لكم
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  const form     = document.getElementById('contactForm');
+  const sendBtn  = document.getElementById('sendBtn');
+  const alertBox = document.getElementById('alertBox');
+  const alertEl  = alertBox.querySelector('.alert');
+  const sentAt   = document.getElementById('sentAt');
+
+  function setLoading(state){
+    if(state){
+      sendBtn.classList.add('btn-loading');
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = `جاري الإرسال
+        <span class="spinner-border spinner-border-sm align-middle" role="status" aria-hidden="true"></span>`;
+    } else {
+      sendBtn.classList.remove('btn-loading');
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'إرسال';
+    }
+  }
+  function showAlert(type, msg){
+    alertEl.className = 'alert mb-0 alert-' + type;
+    alertEl.textContent = msg;
+    alertBox.classList.remove('d-none');
+  }
+  function isValid(){
+    const email = form.reply_to.value.trim();
+    const name  = form.from_name.value.trim();
+    const msg   = form.message.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name){ showAlert('warning','الرجاء كتابة الاسم.'); return false; }
+    if(!emailOk){ showAlert('warning','الرجاء إدخال بريد إلكتروني صحيح.'); return false; }
+    if(msg.length < 5){ showAlert('warning','الرجاء كتابة رسالة أوضح.'); return false; }
+    return true;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertBox.classList.add('d-none');
+
+    // honeypot
+    if(form._hpt && form._hpt.value.trim() !== '') return;
+
+    if(!isValid()) return;
+
+    // تعبئة تاريخ الإرسال
+    const now = new Date();
+    sentAt.value = now.toLocaleString('ar-YE', { hour12: false });
+
+    setLoading(true);
+    try{
+      // 1) رد تلقائي للعميل
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, TEMPLATE_ID_CLIENT, form);
+      // 2) تنبيه داخلي لكم
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, TEMPLATE_ID_INTERNAL, form);
+
+      showAlert('success', 'تم إرسال رسالتك بنجاح، سنعود إليك قريبًا.');
+      form.reset();
+    }catch(err){
+      console.error(err);
+      showAlert('danger', 'تعذر الإرسال، تحقق من الإعدادات أو جرّب لاحقًا.');
+    }finally{
+      setLoading(false);
+    }
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

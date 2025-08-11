@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفاصيل الخدمة</title>
+
+  <!-- Tajawal -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap (اختياري) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <style>
+    :root{--brand-navy:#0d2744;--brand-burgundy:#8e1d25;--brand-gold:#c2a34a;--text:#0f172a}
+    body{font-family:'Tajawal',system-ui,sans-serif;color:var(--text);background:#fff}
+    .hero-title{color:var(--brand-navy);font-weight:800;font-size:clamp(26px,3.2vw,56px)}
+    .side-title{color:var(--brand-burgundy);font-weight:800;font-size:clamp(18px,2vw,28px)}
+    .service-hero img{width:100%;height:auto;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+    .lead{color:#475569}
+    .pill{background:#f5f7fb;border:1px solid #e6eaf1;border-radius:12px;padding:14px 16px;font-weight:700;color:#374151}
+    .pill+.pill{margin-top:14px}
+    .bullets li{margin:.35rem 0;line-height:1.9}
+    .bullets li::marker{color:var(--brand-burgundy)}
+    .share h5{color:var(--brand-burgundy);font-weight:800}
+    .share .btn{border-radius:10px}
+    .sep{height:6px;width:180px;background:var(--brand-burgundy);border-radius:999px;margin:24px auto}
+  </style>
+</head>
+<body>
+
+  <main class="container py-4 py-lg-5">
+    <h1 id="svcTitle" class="hero-title text-center mb-4">عنوان الخدمة</h1>
+
+    <div class="row g-4">
+      <!-- عمود جانبي -->
+      <aside class="col-lg-4 order-2 order-lg-1">
+        <h2 class="side-title mb-3">خدمات أخرى</h2>
+        <a class="d-block pill text-decoration-none" href="index.html#services">خدمة الخرائط الدقيقة وتصنيع القطع</a>
+        <a class="d-block pill text-decoration-none" href="index.html#services">المخرطة والصيانة الصناعية</a>
+        <a class="d-block pill text-decoration-none" href="index.html#services">linktree</a>
+        <a class="d-block pill text-decoration-none" href="index.html#services">social media form</a>
+      </aside>
+
+      <!-- المحتوى -->
+      <section class="col-lg-8 order-1 order-lg-2">
+        <div class="service-hero mb-4">
+          <img id="svcImg" src="assets/img/placeholder.jpg" alt="تفاصيل الخدمة">
+        </div>
+        <p id="svcSummary" class="lead mb-4">وصف مختصر للخدمة يظهر هنا…</p>
+
+        <h3 class="fw-bold mb-3" style="color:var(--brand-navy)">ما هي الخدمة؟</h3>
+        <ul id="svcBullets" class="bullets mb-4"></ul>
+
+        <div class="sep"></div>
+
+        <!-- مشاركة -->
+        <div class="share mt-4">
+          <h5 class="mb-3 text-center">مشاركة على الوسائط</h5>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a id="shareWhats" class="btn btn-success px-3" target="_blank">WhatsApp</a>
+            <a id="shareTw" class="btn btn-outline-primary px-3" target="_blank">Twitter</a>
+            <a id="shareFb" class="btn btn-primary px-3" target="_blank">Facebook</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // تحويل + إلى مسافة ومعالجة الترميز
+    const tidy = v => decodeURIComponent(String(v||'').replace(/\+/g,' '));
+
+    function parseQuery(){
+      const p = new URLSearchParams(location.search);
+      return {
+        slug: tidy(p.get('slug')),
+        title: tidy(p.get('title')),
+        img: tidy(p.get('img')),
+        summary: tidy(p.get('summary')),
+        bullets: tidy(p.get('bullets')) // نص مفصول بـ |
+      };
+    }
+
+    // افتراضات لكل خدمة (تعمل حتى لو فُتح الرابط مباشرة)
+    const FALLBACKS = {
+      finishing:{
+        title:"أعمال التشطيبات الداخلية والخارجية بأسعار مميزة",
+        img:"assets/img/service1.jpg",
+        summary:"نوفر كافة أعمال التشطيبات بجودة عالية وأسعار تنافسية.",
+        bullets:[
+          "دهانات داخلية وخارجية بجودة عالية",
+          "أسقف جبسية وبدائل خشب وديكورات",
+          "أرضيات سيراميك وباركيه ورخام",
+          "أعمال نجارة وأبواب ونوافذ متكاملة"
+        ]
+      },
+      maintenance:{
+        title:"أفضل خدمات الترميم والصيانة",
+        img:"assets/img/service2.jpg",
+        summary:"خدمات الترميم والصيانة باحترافية كاملة ومعايير جودة.",
+        bullets:[
+          "معالجة الشقوق وإصلاح التصدعات",
+          "ترميم الأرضيات والجدران والسقوف",
+          "صيانة السباكة والكهرباء",
+          "توريد مواد موثوقة بنتائج مضمونة"
+        ]
+      },
+      construction:{
+        title:"الإنشاءات – حلول بناء متكاملة",
+        img:"assets/img/service3.jpg",
+        summary:"تنفيذ مشاريع إنشاء متكاملة للسكني والتجاري بأعلى كفاءة.",
+        bullets:[
+          "إدارة موقع وسلامة وأمان",
+          "جداول زمنية وتقارير مرحلية",
+          "تنسيق أعمال MEP",
+          "تسليم على المفتاح"
+        ]
+      }
+    };
+
+    // محاولة قراءة الحمولة المخزنة من الصفحة السابقة
+    let payload = {};
+    try { payload = JSON.parse(sessionStorage.getItem('servicePayload') || '{}'); } catch(_){}
+
+    const q = parseQuery();
+    const slug = (payload.slug || q.slug || '').toLowerCase();
+    const bySlug = FALLBACKS[slug] || {};
+
+    // السماح بتمرير bullets عبر الرابط: bullets=نقطة1|نقطة2|...
+    const bulletsFromQuery = q.bullets
+      ? q.bullets.split('|').map(s => s.trim()).filter(Boolean)
+      : [];
+
+    const data = {
+      title: payload.title || q.title || bySlug.title || "تفاصيل الخدمة",
+      img: payload.img || q.img || bySlug.img || "assets/img/placeholder.jpg",
+      summary: payload.summary || q.summary || bySlug.summary || "",
+      bullets: (payload.bullets && payload.bullets.length)
+                ? payload.bullets
+                : (bulletsFromQuery.length ? bulletsFromQuery : (bySlug.bullets || []))
+    };
+
+    // حقن المحتوى
+    document.getElementById('svcTitle').textContent = data.title;
+    const imgEl = document.getElementById('svcImg');
+    imgEl.src = data.img; imgEl.alt = data.title;
+    document.getElementById('svcSummary').textContent = data.summary;
+
+    const ul = document.getElementById('svcBullets');
+    ul.innerHTML = '';
+    (data.bullets || []).forEach(txt => {
+      const li = document.createElement('li');
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+
+    // روابط المشاركة
+    const pageURL = location.href;
+    document.getElementById('shareWhats').href = `https://wa.me/?text=${encodeURIComponent(data.title+' - '+pageURL)}`;
+    document.getElementById('shareTw').href    = `https://twitter.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(pageURL)}`;
+    document.getElementById('shareFb').href    = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageURL)}`;
+  </script>
+
+  <!-- Bootstrap JS (اختياري) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
